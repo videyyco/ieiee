@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Video Viral - Verifikasi Akses Setiap Kali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== CSS TIDAK DIUBAH ====== */
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#0f0f0f;color:#fff;font-family:'Segoe UI',Arial,sans-serif}
+        .verification-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0f0f0f 0%,#1a1a2e 100%);z-index:9999;display:flex;align-items:center;justify-content:center}
+        .verification-box{background:rgba(26,26,26,.95);border:2px solid #ff4757;border-radius:15px;padding:30px;max-width:800px;width:100%}
+        .verification-icon{font-size:60px;color:#ff4757;text-align:center}
+        .verification-title{text-align:center;color:#ff4757;margin:15px 0}
+        .verification-text{text-align:center;color:#ccc}
+        .verification-warning{background:rgba(255,165,0,.1);padding:15px;border-left:4px solid orange;margin-bottom:15px}
+        .verification-steps{margin-top:15px}
+        .step{display:flex;gap:10px;margin-bottom:8px;padding:10px;background:rgba(255,255,255,.05);border-radius:8px}
+        .step.completed{background:rgba(0,255,0,.1);border-left:4px solid #00ff00}
+        .step-number{background:#ff4757;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+        .links-container{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+        .link-button{flex:1;background:#ff4757;border:none;color:#fff;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer}
+        .link-button.completed{background:#00aa00}
+        .progress-bar{height:8px;background:#333;border-radius:4px;margin:15px 0}
+        .progress{height:100%;width:0;background:#ff4757}
+        .access-button{display:none;background:#00aa00;border:none;color:#fff;padding:15px;border-radius:8px;width:100%;font-size:18px;font-weight:bold}
+        .hidden-content{display:none;padding:20px}
+    </style>
+</head>
+<body>
+
+<div class="verification-overlay" id="verificationOverlay">
+    <div class="verification-box">
+        <div class="verification-icon"><i class="fas fa-lock"></i></div>
+        <h2 class="verification-title">VERIFIKASI SETIAP KALI AKSES</h2>
+
+        <div class="verification-warning">
+            <p>Verifikasi diperlukan SETIAP KALI akses</p>
+            <p>Tidak ada penyimpanan status</p>
+        </div>
+
+        <p class="verification-text">
+            Untuk mengakses kumpulan 20 video viral eksklusif, Anda harus mengunjungi SEMUA 11 tautan di bawah ini.
+        </p>
+
+        <div class="progress-bar"><div class="progress" id="progressBar"></div></div>
+        <div class="verification-steps"></div>
+        <div class="links-container" id="linksContainer"></div>
+
+        <div class="timer" id="timer">Klik semua tautan di atas</div>
+
+        <button class="access-button" id="accessButton" onclick="grantAccess()">
+            AKSES VIDEO
+        </button>
+    </div>
+</div>
+
+<div class="hidden-content" id="videoContent">
+    <h1>20 VIDEO VIRAL</h1>
+</div>
+
+<script>
+/* ====== PERUBAHAN SATU-SATUNYA ADA DI SINI ====== */
+const verificationLinks = [
+    "https://s.shopee.co.id/9fEFxmUSTQ",
+    "https://otieu.com/4/9703244",
+    "https://otieu.com/4/9815426"
+];
+/* ============================================= */
+
+let clickedLinks = new Array(verificationLinks.length).fill(false);
+
+function openLink(url, i){
+    window.open(url,'_blank');
+    if(!clickedLinks[i]){
+        clickedLinks[i]=true;
+        document.getElementById('step'+(i+1)).classList.add('completed');
+        document.getElementById('linkBtn'+(i+1)).classList.add('completed');
+        updateProgress();
+        checkVerification();
+    }
+}
+
+function updateProgress(){
+    const count=clickedLinks.filter(Boolean).length;
+    document.getElementById('progressBar').style.width=(count/verificationLinks.length*100)+'%';
+}
+
+function checkVerification(){
+    if(clickedLinks.every(Boolean)){
+        document.getElementById('accessButton').style.display='block';
+    }
+}
+
+function grantAccess(){
+    document.getElementById('verificationOverlay').style.display='none';
+    document.getElementById('videoContent').style.display='block';
+}
+
+function createVerificationUI(){
+    const steps=document.querySelector('.verification-steps');
+    const links=document.getElementById('linksContainer');
+    steps.innerHTML=''; links.innerHTML='';
+    verificationLinks.forEach((_,i)=>{
+        steps.innerHTML+=`
+        <div class="step" id="step${i+1}">
+            <div class="step-number">${i+1}</div>
+            <div>Klik Link ${i+1}</div>
+        </div>`;
+        links.innerHTML+=`
+        <button class="link-button" id="linkBtn${i+1}"
+            onclick="openLink(verificationLinks[${i}],${i})">
+            LINK VERIFIKASI ${i+1}
+        </button>`;
+    });
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+    createVerificationUI();
+});
+</script>
+
+</body>
+</html>
